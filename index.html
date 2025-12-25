@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moch Gilang - LinkTree</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --bg-color: #050505;
+            --accent-cyan: #00f3ff;
+            --accent-pink: #ff00ff;
+            --text-color: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000000 100%);
+            color: var(--text-color);
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-cyan);
+            box-shadow: 0 0 20px var(--accent-cyan);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .username {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 0px var(--accent-pink);
+            letter-spacing: 2px;
+        }
+
+        .bio {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+            min-height: 1.2em;
+        }
+
+        #typing-text::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .link-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            padding: 1rem;
+            text-decoration: none;
+            border: 1px solid var(--accent-cyan);
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            transition: all 0.2s ease; /* Dipercepat sedikit agar responsif */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .link-btn:hover {
+            background: var(--accent-cyan);
+            color: #000;
+            box-shadow: 0 0 25px var(--accent-cyan);
+            transform: translateY(-3px);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .link-btn:active {
+            transform: scale(0.98); /* Efek pencet tombol */
+        }
+
+        .link-btn:nth-child(even) {
+            border-color: var(--accent-pink);
+        }
+
+        .link-btn:nth-child(even):hover {
+            background: var(--accent-pink);
+            box-shadow: 0 0 25px var(--accent-pink);
+        }
+
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #555;
+        }
+        
+        .bg-grid {
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* --- ANIMASI JATUH --- */
+        .falling-leaf {
+            position: absolute;
+            top: -10%;
+            font-size: 20px;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: fall-sway linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall-sway {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, 25vh) rotate(45deg); }
+            50% { transform: translate(-20px, 50vh) rotate(90deg); }
+            75% { transform: translate(20px, 75vh) rotate(135deg); }
+            100% { transform: translate(0, 110vh) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="leaf-container"></div>
+    <div class="bg-grid"></div>
+
+    <div class="container">
+        <img src="profile.png" alt="Profile Picture" class="profile-pic">
+        
+        <h1 class="username">MOCH GILANG</h1>
+        
+        <p class="bio"><span id="typing-text"></span></p>
+
+        <div class="link-list">
+            <a href="https://youtube.com/@moch_gilang" target="_blank" class="link-btn">
+                <span>YOUTUBE</span>
+            </a>
+            <a href="https://www.tiktok.com/@itsmelang17" target="_blank" class="link-btn">
+                <span>TIKTOK</span>
+            </a>
+            <a href="https://discord.gg/TSNfuY2vRw" target="_blank" class="link-btn">
+                <span>DISCORD SERVER</span>
+            </a>
+            <a href="https://www.instagram.com/mochgilangelangperkasa" target="_blank" class="link-btn">
+                <span>INSTAGRAM</span>
+            </a>
+            <a href="https://saweria.co/Lang17" target="_blank" class="link-btn">
+                <span>SAWERIA</span>
+            </a>
+            <a href="https://trakteer.id/MochGilangRP/tip" target="_blank" class="link-btn">
+                <span>TRAKTEER</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            &copy;mochgilang 2025
+        </div>
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT --- */
+
+        // 1. SETUP SUARA KLIK
+        // Saya menggunakan link suara UI sci-fi pendek dari library online.
+        const clickSound = new Audio("clicksoundeffect.mp3");
+        
+        // Opsional: Kecilkan volume agar tidak kaget (0.0 sampai 1.0)
+        clickSound.volume = 0.5; 
+
+        // 2. SETUP EFEK KETIK
+        const textToType = "GTA SAMP Player | Streamer | Content Creator";
+        const typingElement = document.getElementById('typing-text');
+        let index = 0;
+        let isDeleting = false;
+        function typeEffect() {
+            // Tentukan kecepatan
+            let typeSpeed = 100; // Kecepatan ngetik normal
+
+            if (isDeleting) {
+                // Menghapus huruf (Mundur)
+                typingElement.innerHTML = textToType.substring(0, index - 1);
+                index--;
+                typeSpeed = 50; // Menghapus lebih cepat daripada mengetik
+            } else {
+                // Mengetik huruf (Maju)
+                typingElement.innerHTML = textToType.substring(0, index + 1);
+                index++;
+            }
+
+            // Logika ganti arah (Maju <-> Mundur)
+            if (!isDeleting && index === textToType.length) {
+                // Jika selesai mengetik semua teks
+                typeSpeed = 2000; // Tunggu 2 detik agar orang bisa baca
+                isDeleting = true; // Ubah mode jadi menghapus
+            } else if (isDeleting && index === 0) {
+                // Jika selesai menghapus semua teks
+                isDeleting = false; // Ubah mode jadi mengetik
+                typeSpeed = 500; // Tunggu setengah detik sebelum mulai lagi
+            }
+
+            setTimeout(typeEffect, typeSpeed);
+        }
+        window.onload = typeEffect;
+
+        // 3. LOGIKA TOMBOL & SUARA
+        const buttons = document.querySelectorAll('.link-btn');
+        
+        buttons.forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                clickSound.currentTime = 0;
+                clickSound.play();
+                console.log("Sound played!");
+            });
+        });
+
+        const leafContainer = document.getElementById('leaf-container');
+        const leaves = ['🎮', '👾', '🎯', '🔫'];
+
+        function createLeaf() {
+            const leaf = document.createElement('div');
+            leaf.classList.add('falling-leaf');
+            
+            leaf.innerText = leaves[Math.floor(Math.random() * leaves.length)];
+            leaf.style.left = Math.random() * 100 + 'vw';
+            
+            const size = Math.random() * 15 + 15 + 'px';
+            leaf.style.fontSize = size;
+            
+            const duration = Math.random() * 8 + 6 + 's'; // Pelan dan santai
+            leaf.style.animationDuration = duration;
+
+            leafContainer.appendChild(leaf);
+
+            setTimeout(() => {
+                leaf.remove();
+            }, parseFloat(duration) * 1000);
+        }
+
+        setInterval(createLeaf, 800); // Muncul setiap 0.8 detik
+    </script>
+</body>
+</html>
